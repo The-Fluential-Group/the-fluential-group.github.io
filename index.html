@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fluential Group</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain-spoken, warm, confident advisor; never judgmental.
+   IDEA: the owner's whole business on one sheet: four areas, one team watching it.
+   PICTURE: a diagnostic sheet in the hero, its four areas lit in their colors.
+   COLOUR and TYPE: navy #14233A ground, white paper, area colors teal/gold/purple/terracotta; Poppins.
+   LAYOUT: sticky nav, hash-routed pages, full-width navy bands, footer on every page. */
+:root{color-scheme:light dark;
+--navy:#14233A;--tax:#0E7C74;--cash:#A8740F;--hr:#5B47A6;--ops:#B5482A;
+--bg:light-dark(#ffffff,#0e1828);--paper:light-dark(#f4f6f9,#16243a);--ink:light-dark(#14233A,#e9eef5);
+--mute:light-dark(#55627a,#a8b4c6);--line:light-dark(#dfe4eb,#263752);
+--taxT:light-dark(#0E7C74,#5CC8BC);--cashT:light-dark(#8A5D0B,#E3B04B);--hrT:light-dark(#5B47A6,#B3A7F0);--opsT:light-dark(#A3401F,#F0A58A)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Poppins,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{line-height:1.12;text-wrap:balance;margin:0 0 .5em;font-weight:600}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(26px,3.4vw,36px)}h3{font-size:19px}
+p{margin:0 0 1em;max-width:66ch}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.navy{background:var(--navy);color:#fff}.navy .mute{color:#b9c4d4}
+.soft{background:var(--paper)}
+.mute{color:var(--mute)}
+.note{background:var(--navy);color:#cfd8e6;font-size:13px;text-align:center;padding:6px 16px}
+/* nav */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);max-width:1340px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:18px}
+.brand small{display:block;font-size:11px;font-weight:500;color:var(--mute);letter-spacing:.04em;margin-top:-3px}
+.links{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.links a{text-decoration:none;padding:10px 12px;border-radius:8px;font-size:15px;color:var(--mute)}
+.links a:hover,.links a[aria-current]{color:var(--ink);background:var(--paper)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:10px;border:0;font:600 15px Poppins,sans-serif;text-decoration:none;cursor:pointer;background:var(--tax);color:#fff}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #5CC8BC;outline-offset:2px}
+.menu{display:none;background:none;border:0;color:inherit;width:44px;height:44px;font-size:24px;cursor:pointer}
+@media(max-width:960px){.links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--bg);padding:8px 16px 16px;border-bottom:1px solid var(--line)}.links.open{display:flex}.menu{display:block;margin-left:auto}.nav>.btn{display:none}}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.hero p{font-size:18px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.sheet{background:#fff;color:#14233A;border-radius:18px;padding:26px;box-shadow:0 30px 60px -20px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.08);transform:rotate(1.2deg)}
+.sheet h3{font-size:15px;margin:0;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.sheet .sub{font-size:13px;color:#55627a;margin-bottom:16px}
+.row{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid #e6eaf0}
+.dot{width:12px;height:12px;border-radius:4px}
+.row b{font-weight:600;font-size:15px}.row span{font-size:13px;color:#55627a;display:block}
+.tag{font-size:12px;font-weight:600;padding:4px 10px;border-radius:99px;white-space:nowrap}
+.sheet .foot{margin-top:14px;padding:14px;border-radius:12px;background:#f1f5f8;font-size:14px}
+@media(prefers-reduced-motion:no-preference){.sheet{animation:in .8s ease-out both}@keyframes in{from{opacity:0;transform:translateY(24px) rotate(3deg)}}}
+@media(max-width:820px){.hero{grid-template-columns:1fr}.sheet{transform:none}}
+/* grids & cards */
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column}
+.soft .card{background:var(--bg)}
+.card p{font-size:15px}
+.card .more{margin-top:auto;font-weight:600;text-decoration:none}
+.area{border-top:6px solid var(--c)}
+.area .lbl{font-weight:700;font-size:13px;color:var(--t);letter-spacing:.06em}
+.soon{font-size:12px;font-weight:600;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:2px 10px;margin-left:8px;letter-spacing:0}
+.lead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(24px,5vw,64px)}
+@media(max-width:820px){.lead{grid-template-columns:1fr}}
+ul.ticks{list-style:none;padding:0;margin:0}
+ul.ticks li{padding:8px 0 8px 28px;position:relative;border-bottom:1px solid var(--line);font-size:15px}
+ul.ticks li::before{content:"";position:absolute;left:4px;top:15px;width:12px;height:7px;border-left:2.5px solid var(--t,var(--taxT));border-bottom:2.5px solid var(--t,var(--taxT));transform:rotate(-45deg)}
+.steps{counter-reset:s;display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.step{counter-increment:s;padding-top:56px;position:relative}
+.step::before{content:counter(s);position:absolute;top:0;left:0;width:42px;height:42px;border-radius:12px;background:var(--tax);color:#fff;display:grid;place-items:center;font-weight:700}
+.navy .step p{color:#cfd8e6}
+.quote{font-size:clamp(22px,3vw,30px);font-weight:500;line-height:1.3;max-width:28ch}
+/* who we help */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 20px}
+.chip{min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 15px Poppins,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.msg{background:var(--navy);color:#fff;border-radius:18px;padding:clamp(24px,4vw,40px)}
+.msg .quote{max-width:none}
+.msg dl{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:10px 20px;margin:20px 0 0;font-size:15px}
+.msg dt{color:#5CC8BC;font-weight:600}.msg dd{margin:0;color:#dde4ee}
+@media(max-width:560px){.msg dl{grid-template-columns:1fr}.msg dd{margin-bottom:8px}}
+/* form */
+form{display:grid;gap:18px;max-width:640px}
+.two{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+label{font-weight:500;font-size:15px;display:grid;gap:6px}
+input,select,textarea{font:16px Poppins,sans-serif;padding:12px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px;width:100%}
+textarea{min-height:110px;resize:vertical}
+.err{color:light-dark(#b3261e,#ff9b8f);font-size:13px;min-height:1em}
+fieldset{border:0;padding:0;margin:0}legend{font-weight:500;font-size:15px;margin-bottom:8px}
+.checks{display:flex;flex-wrap:wrap;gap:8px}
+.checks label{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:10px;padding:0 14px;min-height:46px;font-weight:400;cursor:pointer}
+.checks input{width:18px;min-height:0;height:18px;accent-color:var(--tax)}
+.done{border:1px solid var(--line);border-radius:18px;padding:32px;max-width:640px}
+details{border-bottom:1px solid var(--line);padding:14px 0}summary{cursor:pointer;font-weight:600;min-height:28px}
+details p{margin:10px 0 0}
+footer{background:var(--navy);color:#cfd8e6;font-size:14px}
+footer .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
+footer a{text-decoration:none;display:block;padding:4px 0;color:#cfd8e6}footer a:hover{color:#fff}
+footer h4{color:#fff;margin:0 0 8px;font-size:14px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="note">Mock site for review. The form doesn't send anything, and the contact details are samples.</div>
+<header><nav class="nav">
+  <a class="brand" href="#home" aria-label="Fluential Group home">
+    <svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#14233A"/><rect x="11" y="9" width="5" height="22" rx="2" fill="#fff"/><rect x="11" y="9" width="18" height="5" rx="2" fill="#0E7C74"/><rect x="11" y="18" width="13" height="5" rx="2" fill="#E3B04B"/></svg>
+    <span>Fluential<small>GROUP</small></span></a>
+  <div class="links" id="links">
+    <a href="#services">Services</a><a href="#who">Who we help</a><a href="#how">How it works</a><a href="#about">About</a>
+  </div>
+  <a class="btn" href="#book">Book a diagnostic</a>
+  <button class="menu" id="menu" aria-label="Open menu" aria-expanded="false">☰</button>
+</nav></header>
+
+<main id="main"></main>
+
+<footer class="band"><div class="wrap">
+  <div class="grid">
+    <div><a class="brand" href="#home" style="color:#fff"><span>Fluential Group</span></a><p style="margin-top:8px">Fluent in your whole business. Never alone in it.</p></div>
+    <div><h4>Services</h4><a href="#tax">Tax Fluential</a><a href="#cash">Cash Fluential</a><a href="#hr">HR Fluential</a><a href="#ops">Ops Fluential</a></div>
+    <div><h4>Firm</h4><a href="#who">Who we help</a><a href="#how">How it works</a><a href="#about">About</a><a href="#book">Book a diagnostic</a></div>
+    <div><h4>Contact</h4><p>hello@fluentialgroup.com<br>(818) 555-0142<br>Serving Los Angeles, Ventura, Orange and Riverside counties</p></div>
+  </div>
+  <p style="margin-top:28px;font-size:13px;max-width:none">© 2026 Fluential Group. Information on this site is general and isn't tax or legal advice for your situation.</p>
+</div></footer>
+
+<script>
+{
+const A={
+ tax:{n:'Tax',c:'var(--tax)',t:'var(--taxT)',line:'Tax planning and returns',promise:'Understand your taxes, not just pay them.',
+  intro:'Most business owners only hear about their taxes once a year, usually as a bill they didn\'t see coming. We plan ahead with you, so you keep more of what you earn and tax time holds no surprises.',
+  pains:[['The bill you didn\'t see coming','You find out what you owe in April, when it\'s too late to do anything about it.'],['Once a year, then silence','You hear from your preparer at filing time and not again until next year.'],['Leaving money on the table','You\'re not sure you\'re getting every deduction, or whether your setup still fits your business.']],
+  groups:[['Tax planning','Through the year. Keep more of what you earn.',['Two or three planning meetings a year','Quarterly estimated payments reviewed','Year-end planning before the deadline','Owner pay and entity setup reviewed','Sales tax advice']],['Tax returns','Once a year. Done right and explained.',['Sole proprietor and single-member LLC returns','S corporation and partnership returns','Corporation returns','Owners\' personal returns','California returns']],['Ongoing support','When something comes up.',['Sales tax filings','IRS and California notices','Year-end 1099s, with W-9s collected','Answers when you need them']]],
+  start:'Book a diagnostic',live:true},
+ cash:{n:'Cash',c:'var(--cash)',t:'var(--cashT)',line:'Books and cash flow',promise:'Know your numbers. Know what to do next.',
+  intro:'For owners who make money but don\'t know where it goes. Clean books, clear cash flow, and the two or three numbers that actually run your business.',
+  pains:[['Sales are good, cash is tight','Money comes in all month, and somehow there\'s never enough left at the end of it.'],['Books are behind, or wrong','You\'re months behind, or you\'re not sure the numbers you have are right.'],['Decisions on gut feel','Hiring, pricing, a second location: you\'re deciding without numbers you trust.']],
+  groups:[['Cleanup and setup','One time. Get current and get it right.',['Catch up unrecorded transactions','Reconcile every bank, card and loan account','Fix miscategorized entries','Connect bank feeds and your point-of-sale','A P&L and balance sheet you can trust']],['Monthly bookkeeping','Every month. Books that stay right.',['Transactions coded and kept current','Bank and credit card reconciliations','Books closed by the 15th','Monthly P&L and balance sheet','Ready for tax time at year end']],['Bookkeeping plus insight','Every month. Know what to do next.',['Everything in monthly bookkeeping','An annual budget','Cash flow analysis','Budget versus actual','A monthly review call']]],
+  start:'Book a diagnostic',live:true},
+ hr:{n:'HR',c:'var(--hr)',t:'var(--hrT)',line:'People, hiring and payroll',promise:'Your people, hired, paid and managed the right way.',
+  intro:'California has some of the strictest employment rules in the country. We get your handbook, paperwork and payroll right, so you can focus on running your business.',
+  pains:[['No handbook, or an old one','You\'re not sure your policies still meet California law, or they aren\'t written down at all.'],['Employee or contractor?','You\'re paying people as contractors and aren\'t sure they really are.'],['Payroll guesswork','Overtime, breaks, sick leave and final pay: one mistake can turn into a claim.']],
+  groups:[['HR setup','One time. Get compliant.',['Employee handbook written or updated','Written policies for leave, timekeeping and breaks','Hiring paperwork and offer letter templates','Workers\' comp and safety plans in place']],['Payroll','Every pay period. Done right.',['Payroll run each pay period','Payroll tax filings and payments','New-hire reporting to the state','Year-end W-2s']],['Payroll plus HR support','Every month. Someone to call.',['Everything in payroll','On-call help with HR questions','Paperwork for every hire and exit','Annual handbook update for new laws']]],
+  start:'Join the HR list',live:false},
+ ops:{n:'Ops',c:'var(--ops)',t:'var(--opsT)',line:'Systems, metrics and rhythm',promise:'A business that runs without you in the building.',
+  intro:'Vision, priorities, the right numbers and a weekly rhythm, so your team knows what matters and you stop being the bottleneck.',
+  pains:[['Everything goes through you','Every question, every decision and every problem lands on your desk.'],['Every week is a fire drill','There\'s no rhythm, so the urgent always beats the important.'],['No numbers to steer by','You don\'t know which few numbers tell you whether the week went well.']],
+  groups:[['Coaching','Six months or more. You run it; we keep you on track.',['A call every other week','Your vision and flywheel','Priorities, numbers and ownership','A weekly meeting rhythm']],['Build work','When you want it done for you.',['CEO dashboard from your books and point-of-sale','Standard operating procedures','Software and subscription audit','Weekly meeting setup']],['Fractional COO','Operations leadership without the full-time hire.',['Runs your operating rhythm','Holds the team accountable','Improves processes','Plans for growth']]],
+  start:'Join the Ops list',live:false}
+};
+const CAT={Retail:'You know what sells on the floor. You should know what it earns after rent and payroll.','Contractors and trades':'You price every job. Do you know which ones actually make money?','Restaurants and food':'Your margins are measured in pennies. You should see where every one goes.','Professional services':'You bill for your expertise. You should know what your own business really earns.','Real estate investors':'Every property should show its own cash flow, and its taxes should be planned, not discovered.','E-commerce':'Sales tax in every state, platform fees, inventory. You should know what each order really nets.'};
+const PH={Startup:'Set it up right from day one, so you build on solid ground instead of guessing.','Getting going':'Cash is tight and the books are falling behind. You don\'t have to figure it out alone.',Established:'You\'ve spent years building this business. You shouldn\'t still be the only one holding it together.',Stalled:'Working harder for the same result? The reason is usually already in the numbers.',Growing:'A second location, more staff, more cash going out. Grow with numbers you can trust.'};
+const PHfit={Startup:'cash',Stalled:'tax',Growing:'cash','Getting going':'cash',Established:'tax'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const logo=(c)=>`<svg width="44" height="44" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="${c}"/><rect x="11" y="9" width="5" height="22" rx="2" fill="#fff"/><rect x="11" y="9" width="18" height="5" rx="2" fill="#fff" opacity=".85"/><rect x="11" y="18" width="13" height="5" rx="2" fill="#fff" opacity=".7"/></svg>`;
+const areaCards=()=>`<div class="grid">${Object.entries(A).map(([k,a])=>`<a class="card area" href="#${k}" style="--c:${a.c};--t:${a.t};text-decoration:none">${logo(a.c)}<div class="lbl" style="margin-top:14px">${a.n.toUpperCase()} FLUENTIAL${a.live?'':'<span class="soon">Coming soon</span>'}</div><h3 style="margin-top:6px">${a.line}</h3><p class="mute">${a.promise}</p><span class="more" style="color:${a.t}">Learn more →</span></a>`).join('')}</div>`;
+const startBand=(h='Start with a diagnostic.',p='Send us last year\'s tax return and your books. We\'ll show you where you stand, where money is slipping away, and what to do first.')=>`<section class="band navy"><div class="wrap lead" style="align-items:center"><h2 style="margin:0">${h}</h2><div><p class="mute" style="font-size:17px">${p}</p><a class="btn" href="#book">Book a diagnostic</a></div></div></section>`;
+
+const pages={
+home:()=>`
+<section class="band navy"><div class="wrap hero">
+ <div><p style="color:#5CC8BC;font-weight:600;margin-bottom:10px">A client advisory firm for business owners</p>
+  <h1>Fluent in your whole business. Never alone in it.</h1>
+  <p class="mute">You started with a dream. You shouldn't have to carry it alone. We help you get confident in your numbers, clear on your next move, and free to focus on what you love.</p>
+  <div class="cta"><a class="btn" href="#book">Book a diagnostic</a><a class="btn ghost" href="#how">See how it works</a></div></div>
+ <div class="sheet" role="img" aria-label="Illustration of a diagnostic sheet covering tax, cash, HR and operations">
+  <h3><span>Your business diagnostic</span><span style="color:#0E7C74">Sample</span></h3><div class="sub">Built from last year's return and your books</div>
+  ${[['tax','#0E7C74','Where you can save money','Deductions and setup reviewed','Found','#e3f4f2'],['cash','#A8740F','Where your margin is going','Books checked against the return','Traced','#fbf1dc'],['hr','#5B47A6','Where you\'re at risk','Pay practices and paperwork','Flagged','#ece9f8'],['ops','#B5482A','What to do next','In order, starting with what hurts most','Named','#fbe8e1']].map(r=>`<div class="row"><i class="dot" style="background:${r[1]}"></i><div><b>${r[2]}</b><span>${r[3]}</span></div><em class="tag" style="background:${r[5]};color:${r[1]};font-style:normal">${r[4]}</em></div>`).join('')}
+  <div class="foot">Walked through with you on a short video, then a call to talk it over.</div></div>
+</div></section>
+<section class="band"><div class="wrap lead">
+ <div><h2>Your business doesn't live in separate boxes. Your advisor shouldn't either.</h2></div>
+ <div><p>Your bookkeeper, your tax preparer and your payroll company each see one piece. Nobody is looking at the whole picture, so the problems that sink a business go unnoticed until they're expensive.</p><p>Fluential Group is one team that sees all of it: your taxes, your books and cash flow, your people and your operations. Start wherever it hurts most. Everything connects back to the whole.</p></div>
+</div></section>
+<section class="band soft"><div class="wrap"><h2>Four areas. One team.</h2><p class="mute" style="margin-bottom:28px">Tax and Cash Fluential are open now. HR and Ops Fluential are on the way.</p>${areaCards()}</div></section>
+<section class="band"><div class="wrap"><h2>How it works</h2><p class="mute" style="margin-bottom:32px">Most problems that sink a business can be seen coming, if someone's watching the whole picture.</p>
+ <div class="steps">${steps.map(s=>`<div class="step"><h3>${s[0]}</h3><p class="mute">${s[1]}</p></div>`).join('')}</div></div></section>
+<section class="band soft"><div class="wrap lead" style="align-items:center"><p class="quote">We advise like operators, not just accountants.</p><div><p>We've owned and run businesses ourselves: retail stores, multiple locations, payroll, landlords and lenders. We know what it's like to make decisions without clear numbers, and what changes when you have them.</p><a class="more" href="#about" style="font-weight:600;text-decoration:none;color:var(--taxT)">About us →</a></div></div></section>
+${startBand()}`,
+
+services:()=>`
+<section class="band navy"><div class="wrap"><h1>Services</h1><p class="mute" style="font-size:18px">You shouldn't need four different firms to run one business. Pick the area that hurts most; we'll connect it back to the whole.</p></div></section>
+<section class="band soft"><div class="wrap">${areaCards()}</div></section>
+<section class="band"><div class="wrap"><h2>One pattern in every area</h2><p class="mute" style="margin-bottom:28px">Whichever area you start with, the path is the same, so you always know what comes next.</p>
+ <div class="steps">${[['Diagnostic','A look at where you stand, and what to fix first.'],['Cleanup and setup','Get current, get it right, and set it up to stay right.'],['Monthly','Ongoing work and a regular review of what it means.'],['As needed','Help with one-off items when they come up.'],['Fractional leadership','A part-time CFO, HR leader or COO when you\'re ready.']].map(s=>`<div class="step"><h3>${s[0]}</h3><p class="mute">${s[1]}</p></div>`).join('')}</div></div></section>
+${startBand()}`,
+
+who:()=>`
+<section class="band navy"><div class="wrap"><h1>Who we help</h1><p class="mute" style="font-size:18px">Established Southern California businesses whose numbers should be as clear as their craft. Pick what fits you.</p></div></section>
+<section class="band"><div class="wrap">
+ <h2 style="font-size:22px">Your kind of business</h2><div class="chips" id="cats">${Object.keys(CAT).map((c,i)=>`<button class="chip" data-k="${c}" aria-pressed="${i==0}">${c}</button>`).join('')}</div>
+ <h2 style="font-size:22px">Where you are right now</h2><div class="chips" id="phs">${Object.keys(PH).map(c=>`<button class="chip" data-k="${c}" aria-pressed="${c=='Established'}">${c}</button>`).join('')}</div>
+ <div class="msg" id="msg" aria-live="polite"></div>
+</div></section>
+${startBand()}`,
+
+how:()=>`
+<section class="band navy"><div class="wrap"><h1>How it works</h1><p class="mute" style="font-size:18px">It starts with one look at last year's return and your books. No long commitment to find out where you stand.</p></div></section>
+<section class="band"><div class="wrap"><div class="steps">${steps.map(s=>`<div class="step"><h3>${s[0]}</h3><p class="mute">${s[1]}</p></div>`).join('')}</div></div></section>
+<section class="band soft"><div class="wrap lead"><div><h2>What your diagnostic shows you</h2><p class="mute">A written finding plus a short video walkthrough, in plain language.</p></div>
+ <ul class="ticks">${['Where we think we can save you money','How you compare to businesses like yours','Where you\'re not getting the full tax advantage','Where you\'re at risk','What to do first, and why'].map(x=>`<li>${x}</li>`).join('')}</ul></div></section>
+<section class="band"><div class="wrap lead"><h2>Questions owners ask</h2><div>${faq.map(f=>`<details><summary>${f[0]}</summary><p class="mute">${f[1]}</p></details>`).join('')}</div></div></section>
+${startBand()}`,
+
+about:()=>`
+<section class="band navy"><div class="wrap"><h1>Why we do this</h1><p class="quote" style="color:#fff;margin-top:12px">To walk with entrepreneurs, so no one has to carry their dream alone.</p></div></section>
+<section class="band"><div class="wrap lead">
+ <div><h2>We've sat in your chair.</h2></div>
+ <div><p>We've owned and run businesses ourselves: retail stores, multiple locations, payroll, landlords and lenders. We've made decisions on gut feel because the numbers weren't ready, and we've felt a tax bill that nobody planned for.</p><p>Fluential Group is the help we wish we'd had: one team that knows your taxes, your books, your people and your operations, explains it in plain language, and stays with you all year, not just in April.</p></div>
+</div></section>
+<section class="band soft"><div class="wrap"><h2 style="margin-bottom:24px">What we believe</h2><div class="grid">
+ ${[['Know your business as well as you know your craft','You shouldn\'t need an accounting degree to read your own numbers. We explain; we don\'t lecture.'],['One team that sees the whole picture','Tax, books, people and operations affect each other. We watch all of them together.'],['Plan, don\'t discover','The problems that sink a business can usually be seen coming. We look early and often.'],['Warm, never judgmental','Messy books and late filings are common. We meet you where you are and fix it together.']].map(b=>`<div class="card"><h3>${b[0]}</h3><p class="mute">${b[1]}</p></div>`).join('')}
+</div></div></section>
+${startBand()}`,
+
+book:()=>`
+<section class="band soft"><div class="wrap lead">
+ <div><h1>Book a diagnostic</h1><p class="mute" style="font-size:17px">Tell us a little about your business. We'll reply within one business day to set up a secure way to send your return and books.</p>
+  <ul class="ticks" style="margin-top:20px">${['A written finding on your return and books','A short video walking you through it','A follow-up call to talk about next steps','No obligation to sign up for anything'].map(x=>`<li>${x}</li>`).join('')}</ul>
+  <p class="mute" style="font-size:14px;margin-top:20px">Please don't put tax returns, Social Security numbers or account numbers in this form.</p></div>
+ <div id="formbox">
+ <form id="f" novalidate>
+  <div class="two"><label>Your name<input id="nm" autocomplete="name"><span class="err" id="e-nm"></span></label>
+  <label>Business name<input id="bz" autocomplete="organization"><span class="err" id="e-bz"></span></label></div>
+  <div class="two"><label>Email<input id="em" type="email" autocomplete="email"><span class="err" id="e-em"></span></label>
+  <label>Phone (optional)<input id="ph" type="tel" autocomplete="tel"></label></div>
+  <div class="two"><label>Kind of business<select id="ct"><option value="">Choose one</option>${Object.keys(CAT).map(c=>`<option>${c}</option>`).join('')}<option>Other</option></select><span class="err" id="e-ct"></span></label>
+  <label>Annual revenue<select id="rv"><option value="">Choose one</option><option>Under $300K</option><option>$300K to $1M</option><option>$1M to $5M</option><option>Over $5M</option></select><span class="err" id="e-rv"></span></label></div>
+  <label>Bookkeeping software<select id="sw"><option>QuickBooks Online</option><option>QuickBooks Desktop</option><option>Xero</option><option>Spreadsheets</option><option>None yet</option><option>Other</option></select></label>
+  <fieldset><legend>Where does it hurt most?</legend><div class="checks">${['Taxes','Books and cash flow','People and payroll','Operations'].map(x=>`<label><input type="checkbox" name="hurt" value="${x}">${x}</label>`).join('')}</div></fieldset>
+  <label>Anything else we should know?<textarea id="ms" placeholder="For example: my accountant files and disappears until next year."></textarea></label>
+  <div><button class="btn" type="submit" style="width:100%">Request my diagnostic</button></div>
+ </form></div>
+</div></section>`
+};
+const steps=[['Diagnostic','Send us last year\'s return and your books. We review them together and record a short video of what we found.'],['Follow-up call','We walk through the finding and recommend where to start, in plain language.'],['Get it right','We clean up what needs it and set things up so they stay right.'],['Stay fluent','Monthly books, planning through the year, and someone watching the whole picture.']];
+const faq=[['What do I need to send?','Last year\'s business tax return and access to your books, or a profit and loss and balance sheet. We\'ll send you a secure link; please don\'t email them.'],['I already have an accountant. Is that a problem?','Not at all. Many owners come to us because their preparer files and then disappears until next year. The diagnostic shows what you\'re getting today and what you could be getting.'],['My books are a mess. Should I clean them up first?','No. That\'s what the diagnostic is for. We\'ll tell you how far behind they are and what it takes to get them right.'],['Do you work in person?','Most work happens remotely. We serve Los Angeles, Ventura, Orange and Riverside counties, and can meet in person in some areas.'],['Do I have to sign up for anything after?','No. You get the finding and the walkthrough either way. If you want help with what we found, we\'ll talk about it on the follow-up call.']];
+['tax','cash','hr','ops'].forEach(k=>{const a=A[k];pages[k]=()=>`
+<section class="band navy" style="border-top:8px solid ${a.c}"><div class="wrap lead" style="align-items:center">
+ <div>${logo(a.c)}<p style="color:${k=='tax'?'#5CC8BC':k=='cash'?'#E3B04B':k=='hr'?'#B3A7F0':'#F0A58A'};font-weight:600;margin:14px 0 6px">${a.n.toUpperCase()} FLUENTIAL${a.live?'':' · Coming soon'}</p><h1>${a.promise}</h1></div>
+ <div><p class="mute" style="font-size:18px">${a.intro}</p><div class="cta"><a class="btn" href="#book" style="background:${a.c}">${a.start}</a></div></div>
+</div></section>
+<section class="band"><div class="wrap"><h2 style="margin-bottom:24px">Sound familiar?</h2><div class="grid">${a.pains.map(p=>`<div class="card"><h3>${p[0]}</h3><p class="mute">${p[1]}</p></div>`).join('')}</div></div></section>
+<section class="band soft" style="--t:${a.t}"><div class="wrap"><h2 style="margin-bottom:24px">What's included</h2><div class="grid">${a.groups.map(g=>`<div class="card area" style="--c:${a.c};--t:${a.t}"><h3>${g[0]}</h3><p class="mute">${g[1]}</p><ul class="ticks">${g[2].map(i=>`<li>${i}</li>`).join('')}</ul></div>`).join('')}</div></div></section>
+<section class="band"><div class="wrap"><h2 style="margin-bottom:24px">Part of Fluential Group</h2>${areaCards()}</div></section>
+${a.live?startBand():startBand(`${a.n} Fluential is coming soon.`,'Start with a diagnostic of your taxes and books today. Tell us on the form that '+(k=='hr'?'people and payroll':'operations')+' matter to you, and we\'ll reach out first when it opens.')}`});
+
+const main=document.getElementById('main'),links=document.getElementById('links'),menu=document.getElementById('menu');
+function wireWho(){
+ const cats=document.getElementById('cats'),phs=document.getElementById('phs'),msg=document.getElementById('msg');
+ const draw=()=>{const c=cats.querySelector('[aria-pressed=true]').dataset.k,p=phs.querySelector('[aria-pressed=true]').dataset.k,a=A[PHfit[p]];
+  msg.innerHTML=`<p style="color:#5CC8BC;font-weight:600;margin-bottom:8px">${esc(c)} · ${esc(p)}</p><p class="quote">${esc(CAT[c])}</p><dl><dt>Where you are</dt><dd>${esc(PH[p])}</dd><dt>Why one team</dt><dd>Your bookkeeper, tax preparer and payroll company each see one piece. Get one team that sees the whole business.</dd><dt>Where to start</dt><dd>A fresh look at last year's return and books shows where money is slipping away and what to fix first. Most owners in your spot start with ${a.n} Fluential.</dd></dl><div class="cta"><a class="btn" href="#book">Book a diagnostic</a></div>`};
+ [cats,phs].forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;g.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x==b));draw()}));draw();
+}
+function wireBook(){
+ const f=document.getElementById('f');let draft={};try{draft=JSON.parse(localStorage.getItem('fg-draft')||'{}')}catch(e){}
+ ['nm','bz','em','ph','ct','rv','sw','ms'].forEach(id=>{const el=document.getElementById(id);if(draft[id])el.value=draft[id];el.addEventListener('input',()=>{draft[id]=el.value;try{localStorage.setItem('fg-draft',JSON.stringify(draft))}catch(e){}})});
+ f.addEventListener('submit',e=>{e.preventDefault();const v=id=>document.getElementById(id).value.trim();let ok=true;
+  const req={nm:'Please add your name.',bz:'Please add your business name.',ct:'Please choose one.',rv:'Please choose one.'};
+  for(const k in req){const bad=!v(k);document.getElementById('e-'+k).textContent=bad?req[k]:'';if(bad)ok=false}
+  const em=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('em'));document.getElementById('e-em').textContent=em?'':'Please add a valid email.';if(!em)ok=false;
+  if(!ok){f.querySelector('.err:not(:empty)')?.closest('label')?.querySelector('input,select')?.focus();return}
+  const hurt=[...f.querySelectorAll('[name=hurt]:checked')].map(x=>x.value);
+  try{localStorage.removeItem('fg-draft')}catch(e){}
+  document.getElementById('formbox').innerHTML=`<div class="done" role="status"><h2>Thanks, ${esc(v('nm').split(' ')[0])}.</h2><p>This is a mock site, so nothing was sent. On the live site, here's what would happen next for <b>${esc(v('bz'))}</b>:</p><ul class="ticks"><li>We reply to ${esc(v('em'))} within one business day</li><li>You get a secure link for last year's return and your books</li><li>We record your walkthrough${hurt.length?', with a close look at '+esc(hurt.join(', ').toLowerCase()):''}</li><li>We set up a call to talk it over</li></ul><div class="cta"><a class="btn ghost" href="#home">Back to home</a></div></div>`;
+  window.scrollTo({top:0,behavior:'smooth'})});
+}
+function route(){
+ const k=(location.hash||'#home').slice(1),key=pages[k]?k:'home';
+ main.innerHTML=pages[key]();document.title=key=='home'?'Fluential Group':(key in A?A[key].n+' Fluential':{services:'Services',who:'Who we help',how:'How it works',about:'About',book:'Book a diagnostic'}[key])+' · Fluential Group';
+ if(key=='who')wireWho();if(key=='book')wireBook();
+ links.querySelectorAll('a').forEach(a=>a.toggleAttribute('aria-current',a.hash=='#'+key||(a.hash=='#services'&&key in A)));
+ links.classList.remove('open');menu.setAttribute('aria-expanded','false');window.scrollTo(0,0);
+}
+menu.addEventListener('click',()=>{const o=links.classList.toggle('open');menu.setAttribute('aria-expanded',o)});
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
