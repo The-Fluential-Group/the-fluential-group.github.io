@@ -1,0 +1,46 @@
+/* Fluential Group additions, written in the Tax Fluential design language (same colors, radii, type). */
+.steps.four{grid-template-columns:repeat(4,1fr);gap:40px}
+.steps.five{grid-template-columns:repeat(5,1fr);gap:32px}
+.audience-grid.two{grid-template-columns:repeat(2,1fr)}
+.audience-grid .soon,.pillar-grid .soon{color:#5b8281;letter-spacing:.08em;border:1px solid #d7eae6;border-radius:99px;margin-left:8px;padding:2px 8px;font-family:DM Sans,sans-serif;font-size:9px;font-weight:600;vertical-align:3px}
+.pillar-grid a{color:inherit;display:block}
+.pillar-grid a:hover h3{color:#0b8d82}
+.focus-grid ul{margin:16px 0 0;padding:0;list-style:none}
+.focus-grid li{color:#436971;border-top:1px solid #e4eeeb;align-items:flex-start;gap:11px;padding:9px 0;font-size:13px;line-height:1.6;display:flex}
+.focus-grid li svg{color:#119b89;flex-shrink:0;margin-top:4px}
+.focus-grid .focus-sub{color:#52717a;margin-top:8px;font-size:13px}
+button.audience-card{cursor:pointer;width:100%;font:inherit}
+button.audience-card[aria-pressed=true]{background:#eef8f5;box-shadow:inset 0 0 0 2px #0e9489}
+button.audience-card[aria-pressed=true] .audience-arrow{color:#0a8e7b}
+.fg-stages{flex-wrap:wrap;align-items:center;gap:10px;margin:42px 0 28px;display:flex}
+.fg-stages .eyebrow{margin:0 14px 0 0;font-size:10px}
+.fg-chip{color:#3d6b6e;cursor:pointer;background:#fff;border:1px solid #d7eae6;border-radius:99px;min-height:42px;padding:0 18px;font-size:13px;font-weight:500}
+.fg-chip:hover{background:#f1f9f7}
+.fg-chip[aria-pressed=true]{color:#fff;background:linear-gradient(115deg,#087d70,#1c6bb1);border-color:#0000}
+.fg-result{grid-template-columns:1.1fr 1fr;gap:56px;display:grid}
+.fg-result h3{letter-spacing:-.03em;margin:6px 0 0;font-size:28px;line-height:1.3}
+.fg-result dl{margin:0}
+.fg-result dt{color:#118980;letter-spacing:.14em;margin-top:18px;font-size:10px;font-weight:600}
+.fg-result dt:first-child{margin-top:0}
+.fg-result dd{color:#466971;margin:6px 0 0;font-size:14px;line-height:1.7}
+.fg-result .button{margin-top:28px}
+.fg-form{flex-direction:column;gap:17px;margin-top:26px;display:flex}
+.fg-form label,.fg-form legend{color:#3d6a65;flex-direction:column;gap:8px;font-size:11px;font-weight:500;display:flex}
+.fg-form fieldset{border:0;margin:0;padding:0}
+.fg-pills{flex-wrap:wrap;gap:8px;display:flex}
+.fg-pills label{color:#466971;cursor:pointer;background:#f9fcfb;border:1px solid #d8e7e2;border-radius:99px;flex-direction:row;align-items:center;gap:8px;padding:8px 14px;font-size:12px;font-weight:400}
+.fg-pills input{accent-color:#109d8a;width:14px;height:14px;padding:0}
+.fg-err{color:#b3261e;min-height:0;font-size:11px;font-weight:400}
+.fg-form .button{width:100%}
+.consult-panel .fg-form{margin-top:20px}
+.fg-done{text-align:center;padding:20px 0}
+.fg-done>svg{color:#139c8b;margin:0 auto 24px}
+.fg-done h3{margin:0;font-size:26px}
+.fg-done p{color:#65827b;margin:16px auto 0;max-width:420px;font-size:14px}
+.fg-done ul{text-align:left;margin:20px auto 0;padding:0;list-style:none;max-width:420px}
+.fg-done li{color:#466971;align-items:flex-start;gap:10px;padding:6px 0;font-size:13px;display:flex}
+.fg-done li svg{color:#119b89;flex-shrink:0;margin-top:3px}
+.fg-mock{color:#46736e;letter-spacing:.13em;text-align:center;background:#eaf5f3;padding:7px 12px;font-size:10px;font-weight:600}
+@media (width<=1150px){.steps.five{grid-template-columns:repeat(3,1fr)}.steps.four{grid-template-columns:repeat(2,1fr)}}
+@media (width<=940px){.fg-result{grid-template-columns:1fr;gap:30px}}
+@media (width<=640px){.steps.four,.steps.five{grid-template-columns:1fr}.audience-grid.two{grid-template-columns:1fr}}
