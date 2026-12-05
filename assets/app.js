@@ -4,7 +4,7 @@ const ic = (n, s = 18, sw = 2, cls = '') => `<svg xmlns="http://www.w3.org/2000/
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 /* ---------- content ---------- */
-const BOOKING_URL = '#booking-link-coming-soon'; /* PLACEHOLDER: replace with the real booking page link */
+const BOOKING_URL = '/book-a-call'; /* mock booking page; replace with the real booking link when it exists */
 const LINKEDIN_URL = '#linkedin-link-coming-soon'; /* PLACEHOLDER: replace with the Fluential Group LinkedIn page link */
 const PHONE = '(818) 555-0142', EMAIL = 'hello@fluentialgroup.com';
 const AREAS = [
@@ -62,7 +62,7 @@ const area = k => AREAS.find(a => a.k === k);
 
 /* ---------- shared pieces ---------- */
 const brand = () => `<span class="brand"><span class="brand-mark">F<span></span></span><span class="brand-name">Fluential<small>GROUP</small></span></span>`;
-const bookBtn = (text = 'Book a Discovery Call', white = false, cls = '') => `<a class="button ${white ? 'button-white' : ''} ${cls}" href="${BOOKING_URL}" title="Booking link coming soon">${esc(text)}${ic('arrow-up-right', 18)}</a>`;
+const bookBtn = (text = 'Book a Discovery Call', white = false, cls = '') => `<a class="button ${white ? 'button-white' : ''} ${cls}" href="${BOOKING_URL}">${esc(text)}${ic('arrow-up-right', 18)}</a>`;
 let motion = true;
 const hero = o => `<section class="hero ${o.cls || ''}"><img class="hero-motion" alt="" aria-hidden="true" src="/graphics/${motion ? 'financial-motion' : 'financial-still'}.svg"><div class="hero-glow"></div>
  <div class="container hero-inner"><div class="hero-copy">
@@ -146,7 +146,7 @@ const priceCards = (set, key) => `<div class="fg-prices ${set.cards.length === 3
  return `<article class="fg-price ${c.pop ? 'pop' : ''}">${c.pop ? '<span class="fg-badge">MOST POPULAR</span>' : ''}<h3>${esc(c.n)}</h3><p class="fg-sub">${esc(c.sub)}</p>
  <div class="fg-amt">${p ? `<b>${p}</b><span>${esc(c.per)}</span>` : `<b class="q">Custom quote</b>`}</div>
  <ul>${c.items.map(x => `<li>${ic('check', 15)}<span>${esc(x)}</span></li>`).join('')}</ul>
- <a class="button ${c.pop ? '' : 'fg-ghost'}" href="${BOOKING_URL}" title="Booking link coming soon">Book a Discovery Call${ic('arrow-up-right', 16)}</a></article>`; }).join('')}</div>`;
+ <a class="button ${c.pop ? '' : 'fg-ghost'}" href="${BOOKING_URL}">Book a Discovery Call${ic('arrow-up-right', 16)}</a></article>`; }).join('')}</div>`;
 const bandPicker = (set, key) => `<div class="fg-stages fg-bands" data-set="${key}"><span class="eyebrow">${esc(set.label.toUpperCase())}</span>${set.bands.map((b, i) => `<button type="button" class="fg-chip" data-band="${i}" aria-pressed="${i === band[key]}">${esc(b)}</button>`).join('')}</div>`;
 P['/pricing'] = () => hero({cls:'client-hero', crumbs:[['Home','/'],['Pricing']], eyebrow:'CLEAR PACKAGES. NO SURPRISES.', title:['Packages','& Pricing.'], intro:'Every engagement starts with a discovery call, then a diagnostic. Pick your size or your phase below to see your starting price.', link:'See the Packages', linkHref:'#books'})
  + `<section class="section clients" id="books"><div class="container">${heading('BOOKS & TAX', 'Your numbers and your taxes.', 'One monthly package.', 'Priced by your monthly expenses. Your final price is set after the diagnostic.')}
@@ -159,14 +159,61 @@ P['/pricing'] = () => hero({cls:'client-hero', crumbs:[['Home','/'],['Pricing']]
    <div class="focus-grid fg-addons">${ADDONS.map((a, i) => `<article><span class="focus-number">${String(i + 1).padStart(2, '0')}</span><h3>${esc(a[0])}</h3><p>${esc(a[1])}</p></article>`).join('')}</div></div></section>`
  + consultation() + closing('Not sure which package fits?', 'Book a discovery call. We’ll talk it through and recommend where to start.');
 
-const TITLES = {'/pricing':'Pricing','/':'Client Advisory for Business Owners','/services':'Services','/who-we-help':'Who We Help','/how-it-works':'How It Works','/about':'About'};
+const TIMES = ['9:00 AM','9:30 AM','10:00 AM','11:00 AM','1:00 PM','1:30 PM','2:30 PM','3:00 PM','4:00 PM'];
+let bk = {day:null, time:null};
+const bookDays = () => { const out = []; const d = new Date(); d.setHours(12, 0, 0, 0); while (out.length < 10) { d.setDate(d.getDate() + 1); if (d.getDay() % 6) out.push(new Date(d)); } return out; };
+const fmtDay = d => d.toLocaleDateString('en-US', {weekday:'short', month:'short', day:'numeric'});
+const fmtLong = d => d.toLocaleDateString('en-US', {weekday:'long', month:'long', day:'numeric'});
+const slotsFor = d => TIMES.filter((t, i) => (d.getDate() * 7 + i * 3) % 5 !== 0);
+const bookPanel = () => { const days = bookDays(); if (!bk.day) bk.day = days[0].toDateString(); const day = days.find(d => d.toDateString() === bk.day) || days[0];
+ return `<div class="consult-panel fg-book" id="booker"><span class="eyebrow">STEP 1 · PICK A DAY</span>
+  <div class="fg-days">${days.map(d => `<button type="button" class="fg-chip" data-day="${d.toDateString()}" aria-pressed="${d.toDateString() === bk.day}">${esc(fmtDay(d))}</button>`).join('')}</div>
+  <span class="eyebrow">STEP 2 · PICK A TIME <em>(Pacific time)</em></span>
+  <div class="fg-times">${slotsFor(day).map(t => `<button type="button" class="fg-chip" data-time="${t}" aria-pressed="${t === bk.time}">${t}</button>`).join('')}</div>
+  <span class="eyebrow">STEP 3 · YOUR DETAILS</span>
+  <form class="fg-form" id="bookform" novalidate>
+   <div class="form-row"><label>Your name<input name="nm" autocomplete="name" placeholder="Your name"><span class="fg-err"></span></label><label>Business name<input name="bz" autocomplete="organization" placeholder="Your business"><span class="fg-err"></span></label></div>
+   <div class="form-row"><label>Email address<input name="em" type="email" autocomplete="email" placeholder="you@example.com"><span class="fg-err"></span></label><label>Phone (optional)<input name="ph" type="tel" autocomplete="tel" placeholder="(555) 555-5555"></label></div>
+   <label>What would you like to talk about? (optional)<textarea name="ms" rows="3" placeholder="For example: my accountant files and disappears until next year."></textarea></label>
+   <span class="fg-err" id="slot-err"></span>
+   <button class="button" type="submit">Book My Discovery Call${ic('arrow-up-right', 17)}</button>
+   <small class="preview-note">Preview only · No call is booked and no information is sent</small>
+  </form></div>`; };
+P['/book-a-call'] = () => hero({cls:'client-hero', crumbs:[['Home','/'],['Book a Discovery Call']], eyebrow:'YOUR FIRST STEP', title:['Book a Discovery','Call.'], intro:'A free 15–20 minute call to talk about your business and whether we can help. No documents, no cost and no commitment.', cta2:['Pick a Time','#booking'], link:'How It Works', linkHref:'/how-it-works'})
+ + `<section class="section consultation" id="booking"><div class="container editorial"><div>
+   <span class="eyebrow">WHAT TO EXPECT</span><h2>A short conversation.<br><em>No pressure.</em></h2>
+   <p class="section-subcopy">Pick a time that works for you. We’ll call you at the time you choose, or send a video link if you prefer.</p>
+   <div class="preparation-panel" style="margin-top:28px"><div class="preparation-heading">${ic('phone', 22)}<h3>On the call, we’ll</h3></div>${['Listen to what’s going on in your business','Answer your questions about how we work','Tell you honestly whether we can help','Explain the diagnostic, if it fits'].map(p => `<div class="preparation-item">${ic('check', 17)}<span>${p}</span></div>`).join('')}<p>No need to send anything before the call. If a diagnostic makes sense, we’ll ask for documents personally afterward, through a secure link.</p></div></div>
+  ${bookPanel()}</div></section>`
+ + `<section class="section client-faq" id="questions"><div class="container editorial"><div class="faq-heading"><span class="eyebrow">COMMON QUESTIONS</span><h2>A little more clarity<br><em>before we connect.</em></h2></div>${faqList(FAQ)}</div></section>`;
+function wireBook() {
+ const box = document.getElementById('booker'); if (!box) return;
+ box.addEventListener('click', e => {
+  const d = e.target.closest('[data-day]'), t = e.target.closest('[data-time]');
+  if (d) { bk.day = d.dataset.day; bk.time = null; const keep = new FormData(document.getElementById('bookform')); box.outerHTML = bookPanel(); const f = document.getElementById('bookform'); for (const [k, v] of keep) if (f.elements[k]) f.elements[k].value = v; wireBook(); }
+  if (t) { bk.time = t.dataset.time; box.querySelectorAll('[data-time]').forEach(x => x.setAttribute('aria-pressed', x === t)); document.getElementById('slot-err').textContent = ''; }
+ });
+ document.getElementById('bookform').addEventListener('submit', e => {
+  e.preventDefault(); const f = e.target, v = n => f.elements[n].value.trim(); let ok = true;
+  const setErr = (n, m) => { f.elements[n].parentElement.querySelector('.fg-err').textContent = m; if (m) ok = false; };
+  setErr('nm', v('nm') ? '' : 'Please add your name.'); setErr('bz', v('bz') ? '' : 'Please add your business name.');
+  setErr('em', /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('em')) ? '' : 'Please add a valid email address.');
+  if (!bk.time) { document.getElementById('slot-err').textContent = 'Please pick a time above.'; ok = false; }
+  if (!ok) return;
+  const day = new Date(bk.day), li = t => `<li>${ic('check', 15)}<span>${esc(t)}</span></li>`;
+  box.innerHTML = `<div class="fg-done" role="status">${ic('circle-check', 48)}<h3>You’re booked (preview).</h3><p>Thanks, ${esc(v('nm').split(' ')[0])}. Your discovery call would be on <b>${esc(fmtLong(day))} at ${esc(bk.time)}</b> Pacific time.</p><ul>${li('A confirmation would go to ' + v('em'))}${li('We’d call you at that time, or send a video link')}${li('No need to prepare anything')}</ul><p class="preview-note" style="margin-top:22px">This is a preview. No call was booked and nothing was sent.</p></div>`;
+  box.scrollIntoView({behavior:'smooth', block:'center'});
+ });
+}
+
+const TITLES = {'/book-a-call':'Book a Discovery Call','/pricing':'Pricing','/':'Client Advisory for Business Owners','/services':'Services','/who-we-help':'Who We Help','/how-it-works':'How It Works','/about':'About'};
 
 /* ---------- chrome ---------- */
 const header = path => `<header class="header" id="hdr"><div class="container header-inner"><a aria-label="Fluential Group home" href="/">${brand()}</a>
  <nav class="nav" id="nav" aria-label="Main navigation">
   <a href="/" class="${path === '/' ? 'active' : ''}">Home</a><a href="/how-it-works" class="${path === '/how-it-works' ? 'active' : ''}">How It Works</a><a href="/about" class="${path === '/about' ? 'active' : ''}">About</a><a href="/who-we-help" class="${path === '/who-we-help' ? 'active' : ''}">Who We Help</a><a href="/pricing" class="${path === '/pricing' ? 'active' : ''}">Pricing</a>
   <details class="client-dropdown ${path === '/services' || AREAS.some(a => '/' + a.k === path) ? 'active' : ''}"><summary>Services ${ic('chevron-down', 13)}</summary><div class="client-dropdown-panel"><a href="/services" class="dropdown-overview">Explore all services ${ic('arrow-right', 13)}</a>${AREAS.map(a => `<a href="/${a.k}" class="${path === '/' + a.k ? 'selected' : ''}">${ic(a.icon, 18)}<span>${esc(a.n)}</span>${ic('arrow-up-right', 13)}</a>`).join('')}</div></details>
-  <a class="button nav-cta" href="${BOOKING_URL}" title="Booking link coming soon">Book a Discovery Call${ic('arrow-up-right', 15)}</a></nav>
+  <a class="button nav-cta" href="${BOOKING_URL}">Book a Discovery Call${ic('arrow-up-right', 15)}</a></nav>
  <button class="menu-toggle" id="menu" aria-label="Open menu" aria-expanded="false">${ic('menu', 24)}</button></div></header>`;
 const footer = () => `<footer><div class="container footer-grid"><div><a href="/">${brand()}</a><p>Fluent in your whole business.<br>Never alone in it.</p></div>
  <div><h4>EXPLORE</h4><a href="/">Home</a><a href="/about">About Us</a><a href="/how-it-works">How It Works</a><a href="/who-we-help">Who We Help</a></div>
@@ -175,7 +222,7 @@ const footer = () => `<footer><div class="container footer-grid"><div><a href="/
  <div class="container footer-bottom"><span>© 2026 Fluential Group. Mock site.</span><span>Books · Tax · Cash flow · Strategy</span></div></footer>`;
 
 const root = document.getElementById('root');
-const MOVED = {'/tax':'/books-and-tax','/cash':'/books-and-tax','/ops':'/strategy','/hr':'/pricing','/book':'/'};
+const MOVED = {'/tax':'/books-and-tax','/cash':'/books-and-tax','/ops':'/strategy','/hr':'/pricing','/book':'/book-a-call'};
 const norm = p => { p = p.replace(/\/+$/, '') || '/'; if (MOVED[p]) { history.replaceState(null, '', MOVED[p]); p = MOVED[p]; } return P[p] ? p : '/'; };
 function render(scrollHash) {
  const path = norm(location.pathname);
@@ -183,6 +230,7 @@ function render(scrollHash) {
  const a = AREAS.find(x => '/' + x.k === path);
  document.title = (a ? a.n : TITLES[path]) + ' | Fluential Group';
  if (path === '/who-we-help') wireWho();
+ if (path === '/book-a-call') wireBook();
  const h = location.hash.slice(1);
  if (path === '/who-we-help' && CATS.some(c => c.k === h)) { sel.cat = CATS.findIndex(c => c.k === h); wireWho(); document.getElementById('picker').scrollIntoView(); }
  else if (h && document.getElementById(h)) document.getElementById(h).scrollIntoView();

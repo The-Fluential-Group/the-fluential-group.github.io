@@ -84,3 +84,12 @@ button.audience-card[aria-pressed=true] .audience-arrow{color:#0a8e7b}
 .fg-placeholder{color:#7a9590;border:1px dashed #c9dcd7;border-radius:10px;margin-top:18px;padding:14px 16px;font-size:13px;font-style:italic}
 @media (width<=940px){.pillar-grid.fg-core{grid-template-columns:1fr 1fr}.pillar-grid.fg-core article{border-right:0;padding:0 15px}.pillar-grid.fg-core article:nth-child(odd){padding-left:0}}
 @media (width<=640px){.fg-team{grid-template-columns:1fr}}
+/* mock booking page */
+.fg-book .eyebrow{display:block;margin:22px 0 12px}
+.fg-book .eyebrow:first-child{margin-top:0}
+.fg-book .eyebrow em{color:#7a9590;letter-spacing:0;text-transform:none;font-style:normal;font-weight:400}
+.fg-days,.fg-times{flex-wrap:wrap;gap:8px;display:flex}
+.fg-days .fg-chip,.fg-times .fg-chip{min-height:40px;padding:0 14px;font-size:12px}
+.fg-book .fg-form{margin-top:4px}
+.fg-book #slot-err{min-height:0}
+.nav a.nav-cta,.nav a.nav-cta:hover,.nav a.nav-cta.active{color:#fff}
