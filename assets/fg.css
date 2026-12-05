@@ -69,3 +69,18 @@ button.audience-card[aria-pressed=true] .audience-arrow{color:#0a8e7b}
 .fg-addons{grid-template-columns:repeat(4,1fr)}
 @media (width<=1150px){.fg-prices{grid-template-columns:repeat(2,1fr)}.fg-addons{grid-template-columns:repeat(2,1fr)}}
 @media (width<=760px){.fg-prices,.fg-prices.three,.fg-addons{grid-template-columns:1fr}}
+/* core messages (home) */
+.pillar-grid.fg-core{grid-template-columns:repeat(4,1fr);row-gap:34px;padding-bottom:10px}
+.pillar-grid.fg-core article{border-right:1px solid #e0ece8;padding:0 25px}
+.pillar-grid.fg-core article:nth-child(4n+1){padding-left:0}
+.pillar-grid.fg-core article:nth-child(4n),.pillar-grid.fg-core article:last-child{border-right:0}
+/* team (about) */
+.fg-team{grid-template-columns:repeat(2,1fr);gap:22px;display:grid}
+.fg-team article{background:#fff;border:1px solid #e2eeeb;border-radius:14px;padding:34px 32px 32px}
+.fg-initial{color:#fff;background:linear-gradient(135deg,#079b88,#227dc5);border-radius:14px;place-items:center;width:58px;height:58px;margin-bottom:24px;font-family:Poppins;font-size:24px;font-weight:600;display:grid}
+.fg-team .eyebrow{margin-bottom:8px}
+.fg-team h3{letter-spacing:-.03em;font-size:26px}
+.fg-lead{color:#355f66;margin-top:14px;font-size:15px;line-height:1.7}
+.fg-placeholder{color:#7a9590;border:1px dashed #c9dcd7;border-radius:10px;margin-top:18px;padding:14px 16px;font-size:13px;font-style:italic}
+@media (width<=940px){.pillar-grid.fg-core{grid-template-columns:1fr 1fr}.pillar-grid.fg-core article{border-right:0;padding:0 15px}.pillar-grid.fg-core article:nth-child(odd){padding-left:0}}
+@media (width<=640px){.fg-team{grid-template-columns:1fr}}
