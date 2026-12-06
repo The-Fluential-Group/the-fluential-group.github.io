@@ -174,7 +174,8 @@ const bookPanel = () => { const days = bookDays(); if (!bk.day) bk.day = days[0]
   <form class="fg-form" id="bookform" novalidate>
    <div class="form-row"><label>Your name<input name="nm" autocomplete="name" placeholder="Your name"><span class="fg-err"></span></label><label>Business name<input name="bz" autocomplete="organization" placeholder="Your business"><span class="fg-err"></span></label></div>
    <div class="form-row"><label>Email address<input name="em" type="email" autocomplete="email" placeholder="you@example.com"><span class="fg-err"></span></label><label>Phone (optional)<input name="ph" type="tel" autocomplete="tel" placeholder="(555) 555-5555"></label></div>
-   <label>What would you like to talk about? (optional)<textarea name="ms" rows="3" placeholder="For example: my accountant files and disappears until next year."></textarea></label>
+   <fieldset><legend>What are you interested in? Choose any that apply.</legend><div class="fg-pills">${['Bookkeeping','Tax returns','Tax planning','Cash flow','CFO support','Strategy coaching','Fractional COO','Payroll and HR','Not sure yet'].map(x => `<label><input type="checkbox" name="int" value="${x}">${x}</label>`).join('')}</div></fieldset>
+   <label>Anything else you’d like to talk about? (optional)<textarea name="ms" rows="3" placeholder="For example: my accountant files and disappears until next year."></textarea></label>
    <span class="fg-err" id="slot-err"></span>
    <button class="button" type="submit">Book My Discovery Call${ic('arrow-up-right', 17)}</button>
    <small class="preview-note">Preview only · No call is booked and no information is sent</small>
@@ -190,7 +191,7 @@ function wireBook() {
  const box = document.getElementById('booker'); if (!box) return;
  box.addEventListener('click', e => {
   const d = e.target.closest('[data-day]'), t = e.target.closest('[data-time]');
-  if (d) { bk.day = d.dataset.day; bk.time = null; const keep = new FormData(document.getElementById('bookform')); box.outerHTML = bookPanel(); const f = document.getElementById('bookform'); for (const [k, v] of keep) if (f.elements[k]) f.elements[k].value = v; wireBook(); }
+  if (d) { bk.day = d.dataset.day; bk.time = null; const keep = new FormData(document.getElementById('bookform')); box.outerHTML = bookPanel(); const f = document.getElementById('bookform'); for (const [k, v] of keep) { if (k === 'int') { const c = f.querySelector(`[name=int][value="${v}"]`); if (c) c.checked = true; } else if (f.elements[k]) f.elements[k].value = v; } wireBook(); }
   if (t) { bk.time = t.dataset.time; box.querySelectorAll('[data-time]').forEach(x => x.setAttribute('aria-pressed', x === t)); document.getElementById('slot-err').textContent = ''; }
  });
  document.getElementById('bookform').addEventListener('submit', e => {
@@ -200,8 +201,9 @@ function wireBook() {
   setErr('em', /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('em')) ? '' : 'Please add a valid email address.');
   if (!bk.time) { document.getElementById('slot-err').textContent = 'Please pick a time above.'; ok = false; }
   if (!ok) return;
+  const ints = [...f.querySelectorAll('[name=int]:checked')].map(x => x.value);
   const day = new Date(bk.day), li = t => `<li>${ic('check', 15)}<span>${esc(t)}</span></li>`;
-  box.innerHTML = `<div class="fg-done" role="status">${ic('circle-check', 48)}<h3>You’re booked (preview).</h3><p>Thanks, ${esc(v('nm').split(' ')[0])}. Your discovery call would be on <b>${esc(fmtLong(day))} at ${esc(bk.time)}</b> Pacific time.</p><ul>${li('A confirmation would go to ' + v('em'))}${li('We’d call you at that time, or send a video link')}${li('No need to prepare anything')}</ul><p class="preview-note" style="margin-top:22px">This is a preview. No call was booked and nothing was sent.</p></div>`;
+  box.innerHTML = `<div class="fg-done" role="status">${ic('circle-check', 48)}<h3>You’re booked (preview).</h3><p>Thanks, ${esc(v('nm').split(' ')[0])}. Your discovery call would be on <b>${esc(fmtLong(day))} at ${esc(bk.time)}</b> Pacific time.</p><ul>${li('A confirmation would go to ' + v('em'))}${ints.length ? li('We’d come ready to talk about ' + ints.join(', ').toLowerCase()) : ''}${li('We’d call you at that time, or send a video link')}${li('No need to prepare anything')}</ul><p class="preview-note" style="margin-top:22px">This is a preview. No call was booked and nothing was sent.</p></div>`;
   box.scrollIntoView({behavior:'smooth', block:'center'});
  });
 }
