@@ -93,3 +93,4 @@ button.audience-card[aria-pressed=true] .audience-arrow{color:#0a8e7b}
 .fg-book .fg-form{margin-top:4px}
 .fg-book #slot-err{min-height:0}
 .nav a.nav-cta,.nav a.nav-cta:hover,.nav a.nav-cta.active{color:#fff}
+.fg-stages{scroll-margin-top:110px}
