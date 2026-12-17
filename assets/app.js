@@ -228,7 +228,7 @@ const TITLES = {'/book-a-call':'Book a Discovery Call','/pricing':'Pricing','/':
 /* ---------- chrome ---------- */
 const header = path => `<header class="header" id="hdr"><div class="container header-inner"><a aria-label="Fluential Group home" href="/">${brand()}</a>
  <nav class="nav" id="nav" aria-label="Main navigation">
-  <a href="/" class="${path === '/' ? 'active' : ''}">Home</a><a href="/how-it-works" class="${path === '/how-it-works' ? 'active' : ''}">How It Works</a><a href="/about" class="${path === '/about' ? 'active' : ''}">About</a><a href="/who-we-help" class="${path === '/who-we-help' || CATS.some(c => NICHE[c.k].path === path) ? 'active' : ''}">Who We Help</a><a href="/pricing" class="${path === '/pricing' ? 'active' : ''}">Pricing</a>
+  <a href="/" class="${path === '/' ? 'active' : ''}">Home</a><a href="/how-it-works" class="${path === '/how-it-works' ? 'active' : ''}">How It Works</a><a href="/about" class="${path === '/about' ? 'active' : ''}">About</a><details class="client-dropdown ${path === '/who-we-help' || CATS.some(c => NICHE[c.k].path === path) ? 'active' : ''}"><summary>Who We Help ${ic('chevron-down', 13)}</summary><div class="client-dropdown-panel"><a href="/who-we-help" class="dropdown-overview">Explore all businesses ${ic('arrow-right', 13)}</a>${CATS.map(c => `<a href="${NICHE[c.k].path}" class="${path === NICHE[c.k].path ? 'selected' : ''}">${ic(c.icon, 18)}<span>${esc(c.n)}</span>${ic('arrow-up-right', 13)}</a>`).join('')}</div></details><a href="/pricing" class="${path === '/pricing' ? 'active' : ''}">Pricing</a>
   <details class="client-dropdown ${path === '/services' || AREAS.some(a => '/' + a.k === path) ? 'active' : ''}"><summary>Services ${ic('chevron-down', 13)}</summary><div class="client-dropdown-panel"><a href="/services" class="dropdown-overview">Explore all services ${ic('arrow-right', 13)}</a>${AREAS.map(a => `<a href="/${a.k}" class="${path === '/' + a.k ? 'selected' : ''}">${ic(a.icon, 18)}<span>${esc(a.n)}</span>${ic('arrow-up-right', 13)}</a>`).join('')}</div></details>
   <a class="button nav-cta" href="${BOOKING_URL}">Book a Discovery Call${ic('arrow-up-right', 15)}</a></nav>
  <button class="menu-toggle" id="menu" aria-label="Open menu" aria-expanded="false">${ic('menu', 24)}</button></div></header>`;
@@ -271,7 +271,8 @@ document.addEventListener('click', e => {
  if (!href.startsWith('/') || a.target === '_blank' || e.metaKey || e.ctrlKey) return;
  e.preventDefault(); history.pushState(null, '', href); render();
 });
-document.addEventListener('toggle', e => { if (e.target.matches?.('details.client-dropdown') && e.target.open) {} }, true);
+document.addEventListener('toggle', e => { if (e.target.matches?.('details.client-dropdown') && e.target.open) document.querySelectorAll('details.client-dropdown[open]').forEach(d => { if (d !== e.target) d.open = false; }); }, true);
+document.addEventListener('click', e => { if (!e.target.closest('details.client-dropdown')) document.querySelectorAll('details.client-dropdown[open]').forEach(d => d.open = false); }, true);
 addEventListener('popstate', () => render(false));
 addEventListener('scroll', () => document.getElementById('hdr')?.classList.toggle('scrolled', scrollY > 40), {passive:true});
 if (matchMedia('(prefers-reduced-motion: reduce)').matches) motion = false;
