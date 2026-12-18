@@ -6,7 +6,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 /* ---------- content ---------- */
 const BOOKING_URL = '/book-a-call'; /* mock booking page; replace with the real booking link when it exists */
 const LINKEDIN_URL = '#linkedin-link-coming-soon'; /* PLACEHOLDER: replace with the Fluential Group LinkedIn page link */
-const PHONE = '(818) 555-0142', EMAIL = 'hello@fluentialgroup.com';
+const PHONE = '661.607.6729', EMAIL = 'hello@fluentialgroup.com';
 const AREAS = [
  {k:'books-and-tax', n:'Books & Tax', icon:'file-text', live:true, line:'Bookkeeping, cash flow and tax', short:'Clean books, clear cash flow and taxes planned through the year.',
   card:'Know your numbers and understand your taxes. Clean books every month, cash flow you can see, and tax planning through the year.',
